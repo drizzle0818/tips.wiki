@@ -24,6 +24,7 @@
     ```shell
     c.NotebookApp.password = 'sha1:152704c5513c:0e0781437e7d013892eb7662f5ee5a67b235ec1a'
     ```
+---
 
 ### ctypes debug
 
@@ -50,6 +51,8 @@ http://stackoverflow.com/questions/25507911/debug-c-library-from-python-ctypes
 
 http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
 
+---
+
 #### ipdb + eclipse CDTで可能
 
 1. 適当にbp()を打つ
@@ -68,6 +71,7 @@ http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
     ```shell
     $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
     ```
+---
 
 #### core dump
 
@@ -84,10 +88,13 @@ http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
     $ bt
     $ frame 0
     ```
+---
 
 ### cythonでEigenの利用
 
 - c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebugしやすい.
+
+---
 
 #### Eigen matrix / vector class 宣言
 
@@ -104,6 +111,7 @@ http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
                   double coeff(int row, int col)
                   double& coeffRef(int row, int col)
     ```
+---
 
 #### Eigen matrix / vectorへの値の代入
 
@@ -130,12 +138,14 @@ http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
     ```
     とやれば, numpy arrayからの変換が実現できる.
 
+---
 
 ### pip (proxy)
 
 ```shell
 $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 ```
+---
 
 ### callgraph
 
@@ -162,6 +172,8 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
     * this instruction is based on output of gprof,
     so same process can be used in c++.
 
+---
+
 ### matplotlib
 
 #### key 入力まち（簡単編)
@@ -169,6 +181,7 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
     plt.draw()
     plt.waitforbuttonpress()
     ```
+---
 
 #### 画像を複数出す，保存時に余白をなくす
   ```python
@@ -190,4 +203,6 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 
   plt.savefig('./hoge.png', bbox_inches="tight", pad_inches=0.0)  <--- 保存時に余白をなくす
   plt.show()
+  ```
+---
 
