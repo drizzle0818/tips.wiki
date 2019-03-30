@@ -12,7 +12,7 @@ Welcome to the tips wiki!
   1. F1 -> python: select workspace interpreter -> python3
   1. edit settings.json
 
-  ```
+  ```shell
       "python.autoComplete.extraPaths": [
       "/usr/lib/python3"
       ],
@@ -39,7 +39,7 @@ Welcome to the tips wiki!
 
     各引数は，　"" で囲む必要がある
 
-    ```
+    ```shell
         "args":["arg1", "arg2"]
     ```
 
@@ -48,7 +48,7 @@ Welcome to the tips wiki!
     - edit c_cpp_properties.json (F1 -> c/cpp : edit configuration)
 
     specify relative path in "browse" and "path"
-    ```
+    ```shell
         ["${workspaceRoot}/../../include", "${workspaceRoot}/../../src"]
     ```
 
@@ -56,27 +56,27 @@ Welcome to the tips wiki!
 
     - edit(add) settings.json (F1 -> preferences : user settings)
 
-    ```
+    ```shell
         "clang.cxxflags": ["-I${workspaceRoot}/../../include", "-I${workspaceRoot}/../src"]
     ```
 
     - edit(add) settings.json (users)
 
-    ```
+    ```shell
         "clang.executable": "clang++"
     ```
 
 - color theme
 
     - edit(add) settings.json (users)
-    ```
+    ```shell
         "workbench.colorTheme": "Monokai"
     ```
 
 - font
 
     - edit(add) settings.json (users)
-    ```
+    ```shell
         // Controls the font family.
 
         "editor.fontFamily": "Monaco"
