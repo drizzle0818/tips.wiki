@@ -4,13 +4,13 @@
 
 #### password setting
 
-    1. generate configuration file
+1. generate configuration file
 
     ```shell
     $ jupyter notebook --generate-config
     ```
 
-    2. get passwrod hash
+1. get passwrod hash
 
     ```shell
     $ python -c 'from notebook.auth import passwd;print(passwd())'
@@ -18,7 +18,7 @@
     sha1:152704c5513c:0e0781437e7d013892eb7662f5ee5a67b235ec1a
     ```
 
-    3. edit configuration file ('~/.jupyter/jupyter_notebook_config.py')
+1. edit configuration file ('~/.jupyter/jupyter_notebook_config.py')
 
     下記を追加
     ```shell
@@ -29,50 +29,55 @@
 
 #### eclipseのpydev + CDTで可能
 
-    1. pydevのdebug modeで実行
+1. pydevのdebug modeで実行
 
-        .soは，CDTでdebugビルドしたものを読み込む
+    .soは，CDTでdebugビルドしたものを読み込む
 
-    2. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
+1. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
 
-    3. CDT debug実行
+1. CDT debug実行
 
-    4. pythonのpidを指定
+1. pythonのpidを指定
 
-        attach できない場合, try rootとか出る場合は，gdbをrootで実行
+    attach できない場合, try rootとか出る場合は，gdbをrootで実行
 
-        ```shell
-        $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
-        1. ```
+    ```shell
+    $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+    1.
+    ```
 
-    http://stackoverflow.com/questions/25507911/debug-c-library-from-python-ctypes
+http://stackoverflow.com/questions/25507911/debug-c-library-from-python-ctypes
 
-    http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
+http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
 
 #### ipdb + eclipse CDTで可能
 
-    1. 適当にbp()を打つ
-        .soは，CDTでdebugビルドしたものを読み込む
-    1. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
-    1. CDT debug実行
-    1. pythonのpidを指定
+1. 適当にbp()を打つ
 
-        attach できない場合, try rootとか出る場合は，
-        gdbをrootで実行
+    .soは，CDTでdebugビルドしたものを読み込む
 
-        ```shell
-        $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
-        ```
+1. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
+
+1. CDT debug実行
+
+1. pythonのpidを指定
+
+    attach できない場合, try rootとか出る場合は，
+    gdbをrootで実行
+
+    ```shell
+    $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+    ```
 
 #### core dump
 
-    1. segmentation faultが起こった場合，まずcoreをはかせれるようにする
+1. segmentation faultが起こった場合，まずcoreをはかせれるようにする
 
     ```shell
     $ ulimit -c unlimited
     ```
 
-    2. GDBでcoreを読み込み解析
+1. GDBでcoreを読み込み解析
 
     ```shell
     $ gdb python core
@@ -82,11 +87,11 @@
 
 ### cythonでEigenの利用
 
-c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebugしやすい.
+- c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebugしやすい.
 
 #### Eigen matrix / vector class 宣言
 
-    pxdファイルで, 使うMethodとともに宣言
+- pxdファイルで, 使うMethodとともに宣言
 
     ```python
          cdef extern from "Eigen/Core" namespace "Eigen":
@@ -102,9 +107,9 @@ c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebug�
 
 #### Eigen matrix / vectorへの値の代入
 
-    coeffRefを宣言しても, なぜか代入で怒られる.
+- coeffRefを宣言しても, なぜか代入で怒られる.
 
-    回避方法は, pointerをGetして, 代入.
+- 回避方法は, pointerをGetして, 代入.
 
     ```python
               cdef void _set_matrix_element(self, eigen.TMatrix& mat, int row, int col, double elm):
@@ -136,7 +141,7 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 
 #### profile結果の視覚化
 
-    1. install package
+1. install package
 
     ```shell
     $ sudo pip install pycallgraph
@@ -145,13 +150,13 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 
     download [gprof2dot](https://code.google.com/p/jrfonseca/wiki/Gprof2Dot#Download)
 
-    1. execute
+1. execute
     ```shell
     $ python -m cProfile -o profile.pstats mine.py
     $ python gprof2dot -f pstats profile.pstats | dot -Tsvg -o mine.svg
     ```
 
-    1. open svg file by eog.
+1. open svg file by eog.
 
     * これは, gprofの出力使うから,C++とかでもいける
     * this instruction is based on output of gprof,
@@ -160,7 +165,6 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 ### matplotlib
 
 #### key 入力まち（簡単編)
-
     ```python
     plt.draw()
     plt.waitforbuttonpress()
@@ -186,4 +190,4 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 
   plt.savefig('./hoge.png', bbox_inches="tight", pad_inches=0.0)  <--- 保存時に余白をなくす
   plt.show()
-  ```
+
