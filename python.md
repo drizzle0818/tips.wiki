@@ -31,36 +31,38 @@
 
     1. pydevのdebug modeで実行
 
-    .soは，CDTでdebugビルドしたものを読み込む
+        .soは，CDTでdebugビルドしたものを読み込む
+
     2. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
+
     3. CDT debug実行
+
     4. pythonのpidを指定
 
-    attach できない場合, try rootとか出る場合は，gdbをrootで実行
+        attach できない場合, try rootとか出る場合は，gdbをrootで実行
 
-    ```shell
-    $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
-    ```
+        ```shell
+        $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+        1. ```
 
     http://stackoverflow.com/questions/25507911/debug-c-library-from-python-ctypes
+
     http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
 
 - ipdb + eclipse CDTで可能
 
     1. 適当にbp()を打つ
+        .soは，CDTでdebugビルドしたものを読み込む
+    1. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
+    1. CDT debug実行
+    1. pythonのpidを指定
 
-    .soは，CDTでdebugビルドしたものを読み込む
+        attach できない場合, try rootとか出る場合は，
+        gdbをrootで実行
 
-    2. CDTのdebug configurationの作成で"C/C++ Attach to Application"を選択
-    3. CDT debug実行
-    4. pythonのpidを指定
-
-    attach できない場合, try rootとか出る場合は，
-    gdbをrootで実行
-
-    ```shell
-    $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
-    ```
+        ```shell
+        $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
+        ```
 
 - core dump
 
@@ -143,13 +145,13 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 
     download [gprof2dot](https://code.google.com/p/jrfonseca/wiki/Gprof2Dot#Download)
 
-    2. execute
+    1. execute
     ```shell
     $ python -m cProfile -o profile.pstats mine.py
     $ python gprof2dot -f pstats profile.pstats | dot -Tsvg -o mine.svg
     ```
 
-    3. open svg file by eog.
+    1. open svg file by eog.
 
     * これは, gprofの出力使うから,C++とかでもいける
     * this instruction is based on output of gprof,
