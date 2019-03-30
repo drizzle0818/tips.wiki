@@ -5,6 +5,7 @@
 #### general setting
 
   - file -> preferences -> settings -> **user settings**
+---
 
 #### python3
 
@@ -16,6 +17,7 @@
       "/usr/lib/python3"
       ],
   ```
+---
 
 ### c++ environment
 
@@ -25,9 +27,12 @@
 
   - main.cppのあるフォルダを選択
 
+---
+
 #### cmake
 
   - F1 -> cmake:configure -> debug
+---
 
 #### debug
 
@@ -41,6 +46,7 @@
     ```shell
         "args":["arg1", "arg2"]
     ```
+---
 
 #### include path
 
@@ -50,6 +56,7 @@
     ```shell
         ["${workspaceRoot}/../../include", "${workspaceRoot}/../../src"]
     ```
+---
 
 #### intellisence
 
@@ -64,6 +71,7 @@
     ```shell
         "clang.executable": "clang++"
     ```
+---
 
 #### color theme
 
@@ -71,6 +79,7 @@
     ```shell
         "workbench.colorTheme": "Monokai"
     ```
+---
 
 #### font
 
