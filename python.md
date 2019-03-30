@@ -1,8 +1,8 @@
-### Python
 
-#### Jupyter
 
-- password setting
+### Jupyter
+
+#### password setting
 
     1. generate configuration file
 
@@ -25,9 +25,9 @@
     c.NotebookApp.password = 'sha1:152704c5513c:0e0781437e7d013892eb7662f5ee5a67b235ec1a'
     ```
 
-#### ctypes debug
+### ctypes debug
 
-- eclipseのpydev + CDTで可能
+#### eclipseのpydev + CDTで可能
 
     1. pydevのdebug modeで実行
 
@@ -49,7 +49,7 @@
 
     http://askubuntu.com/questions/41629/after-upgrade-gdb-wont-attach-to-process-
 
-- ipdb + eclipse CDTで可能
+#### ipdb + eclipse CDTで可能
 
     1. 適当にbp()を打つ
         .soは，CDTでdebugビルドしたものを読み込む
@@ -64,7 +64,7 @@
         $ echo 0 | sudo tee /proc/sys/kernel/yama/ptrace_scope
         ```
 
-- core dump
+#### core dump
 
     1. segmentation faultが起こった場合，まずcoreをはかせれるようにする
 
@@ -80,11 +80,11 @@
     $ frame 0
     ```
 
-#### cythonでEigenの利用
+### cythonでEigenの利用
 
 c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebugしやすい.
 
-- Eigen matrix / vector class 宣言
+#### Eigen matrix / vector class 宣言
 
     pxdファイルで, 使うMethodとともに宣言
 
@@ -100,7 +100,7 @@ c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebug�
                   double& coeffRef(int row, int col)
     ```
 
-- Eigen matrix / vectorへの値の代入
+#### Eigen matrix / vectorへの値の代入
 
     coeffRefを宣言しても, なぜか代入で怒られる.
 
@@ -126,15 +126,15 @@ c++ libraryでEigenを使っている場合, cythonでEigenが使えるとDebug�
     とやれば, numpy arrayからの変換が実現できる.
 
 
-#### pip (proxy)
+### pip (proxy)
 
 ```shell
 $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
 ```
 
-#### callgraph
+### callgraph
 
-- profile結果の視覚化
+#### profile結果の視覚化
 
     1. install package
 
@@ -157,16 +157,16 @@ $ sudo pip --proxy=http://proxy.xxxx.co.jp:10080 install [package name] -U
     * this instruction is based on output of gprof,
     so same process can be used in c++.
 
-#### matplotlib
+### matplotlib
 
-- key 入力まち（簡単編)
+#### key 入力まち（簡単編)
 
     ```python
     plt.draw()
     plt.waitforbuttonpress()
     ```
 
-- 画像を複数出す，保存時に余白をなくす
+#### 画像を複数出す，保存時に余白をなくす
   ```python
   from mpl_toolkits.axes_grid1 import ImageGrid
 
