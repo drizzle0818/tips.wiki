@@ -1,13 +1,13 @@
-### Ecllipse
 
-#### break point
+
+### break point
 下準備
 
 Window -> Customize perspective -> Command Groups Availability -> Check breakpoints
 
 その後, General->key で "toggle break point"を設定
 
-#### cmakeでeclipse projectの作成 (c++)
+### cmakeでeclipse projectの作成 (c++)
 
 ```shell
     $ mkdir build
@@ -26,7 +26,7 @@ Import the created project file into Eclipse
 1. You get a fully functional eclipse project
 
 
-#### makefile project
+### makefile project
 
 1. File -> New -> Makefile Project with Existing Code
 1. Project name -> 任意
