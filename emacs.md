@@ -31,6 +31,12 @@ $ rdm &
   ```shell
   $ intercept-build make
   ```
+ #### rcにコンパイルコマンドを与える
+ 1. compile_commands.jsonのディレクトリの移動
+ 1. compile_commands.jsonの読み込み
+ ```shell
+ $ rc -J .
+ ```
  #### irony-modeの設定
  irony-cdb-json-add-compile-commands-pathで, project root, compile_commands.jsonのパスを設定
 
